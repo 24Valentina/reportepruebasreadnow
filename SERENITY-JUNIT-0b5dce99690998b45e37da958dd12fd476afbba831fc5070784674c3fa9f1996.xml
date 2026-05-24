@@ -1,0 +1,1 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><testsuite errors="0" failures="0" name="Inicio de sesión ReadNow" skipped="0" tests="3" time="6.0" timestamp="2026-05-23 12:37:11"><testcase name="Mostrar formulario de login"/><testcase name="Rechazar credenciales inválidas"/><testcase name="Inicio de sesión exitoso sin verificación en dos pasos"/></testsuite>

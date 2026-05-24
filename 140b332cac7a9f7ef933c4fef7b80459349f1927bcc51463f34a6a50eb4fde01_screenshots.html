@@ -1,0 +1,574 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+        "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+    <title>Screenshots</title>
+
+    <link rel="shortcut icon" type="image/x-icon" href="favicon.ico">
+<link rel="apple-touch-icon" sizes="57x57" href="apple-icon-57x57.png">
+<link rel="apple-touch-icon" sizes="60x60" href="apple-icon-60x60.png">
+<link rel="apple-touch-icon" sizes="72x72" href="apple-icon-72x72.png">
+<link rel="apple-touch-icon" sizes="76x76" href="apple-icon-76x76.png">
+<link rel="apple-touch-icon" sizes="114x114" href="apple-icon-114x114.png">
+<link rel="apple-touch-icon" sizes="120x120" href="apple-icon-120x120.png">
+<link rel="apple-touch-icon" sizes="144x144" href="apple-icon-144x144.png">
+<link rel="apple-touch-icon" sizes="152x152" href="apple-icon-152x152.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-icon-180x180.png">
+<link rel="icon" type="image/png" sizes="192x192"  href="android-icon-192x192.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="96x96" href="favicon-96x96.png">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+<meta name="msapplication-TileColor" content="#ffffff">
+<meta name="msapplication-TileImage" content="/ms-icon-144x144.png">
+<meta name="theme-color" content="#ffffff"><link rel="stylesheet" href="bootstrap-icons/bootstrap-icons.css">
+<!-- JQuery -->
+<script type="text/javascript" src="scripts/jquery-3.7.1.min.js"></script><!-- Required Stylesheets -->
+<link href="bootstrap-treeview/dist/bootstrap-treeview.min.css" rel="stylesheet">
+
+<!-- Required Javascript -->
+<script src="bootstrap-treeview/dist/bootstrap-treeview.min.js"></script><!-- DataTables -->
+<link type="text/css" href="datatables/2.3.1/datatables.min.css" rel="stylesheet" />
+<script type="text/javascript" src="datatables/2.3.1/datatables.min.js"></script>
+<script type="text/javascript" src="datatables/2.3.1/time-elapsed-dhms.js"></script>
+
+<link href="bootstrap/css/bootstrap.min.css" rel="stylesheet">
+<script src="bootstrap/js/bootstrap.min.js"></script>
+
+
+<script>
+    jQuery.fn.dataTable.ext.type.order['time-elapsed-dhms-pre'] = function(data) {
+
+        var matches = data.match(/^(\d+(?:\.\d+)?)\s*([a-z]+)/i);
+        var multipliers = {
+            ms: 1,
+            s: 1000,
+            m: 60000,
+            h: 3600000,
+            d: 86400000
+        };
+
+        if (matches) {
+            var multiplier = multipliers[matches[2].toLowerCase()];
+            return parseFloat(matches[1]) * multiplier;
+        } else {
+            return -1;
+        };
+    };
+</script>
+<link rel="stylesheet" href="css/core.css"/>
+<link rel="stylesheet" href="css/link.css"/>
+<link type="text/css" media="screen" href="css/screen.css" rel="Stylesheet"/>
+<!--CHART.JS-->
+<script src="chartjs/chart.js"></script>
+<script src="chartjs/chartjs-plugin-datalabels@2.0.0.min.js"></script>
+<script src="chartjs/patternomaly.min.js"></script>
+<script>
+    // Register the plugin to all charts:
+    Chart.register(ChartDataLabels);
+</script>
+
+    <!-- Swiper.js local styles and script -->
+    <link rel="stylesheet" href="swiper/swiper-bundle.min.css" />
+    <script src="swiper/swiper-bundle.min.js"></script>
+
+    <script type="text/javascript">
+        document.addEventListener("DOMContentLoaded", function () {
+            const urlParams = new URLSearchParams(window.location.search);
+            const startIndex = parseInt(urlParams.get("screenshot")) || 0;
+
+            new Swiper('.swiper', {
+                initialSlide: startIndex,
+                effect: 'fade',
+                speed: 200,
+                pagination: {
+                    el: ".swiper-pagination",
+                    clickable: true,
+                    renderBullet: function (index, className) {
+                        return '<span class="' + className + '">' + (index + 1) + "</span>";
+                    },
+                    dynamicBullets: true,
+                    dynamicMainBullets: 3  // Shows 3 main bullets + 2 smaller ones on sides
+                },
+                navigation: {
+                    nextEl: '.swiper-button-next',
+                    prevEl: '.swiper-button-prev'
+                },
+                keyboard: {
+                    enabled: true,
+                    onlyInViewport: true
+                }
+            });
+        });
+    </script>
+
+    <style>
+        .swiper {
+            width: 100%;
+            max-width: 800px;
+            margin: 20px auto;
+        }
+        .swiper-slide img {
+            width: 100%;
+            height: auto;
+            object-fit: contain;
+        }
+
+        .swiper-slide img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .swiper-pagination-bullet {
+            width: 20px;
+            height: 20px;
+            text-align: center;
+            line-height: 20px;
+            font-size: 12px;
+            color: #000;
+            opacity: 1;
+            background: lightgrey;
+        }
+
+        .swiper-pagination-bullet-active {
+            color: #fff;
+            background: #007aff;
+        }
+    </style>
+</head>
+
+<body>
+<div id="topheader">
+    <div id="topbanner">
+        <div id="logo"><a href="index.html"><img src="images/serenity-logo.png" border="0"/></a></div>
+        <div id="projectname-banner" style="float:right">
+            <span class="projectname">
+                <span class="projecttitle">Serenity BDD Report</span>
+                <span class="projectsubtitle"></span>
+            </span>
+        </div>
+    </div>
+</div>
+
+<div class="middlecontent">
+    <div id="contenttop">
+        <div class="middlebg">
+            <span class="breadcrumbs">
+                <a href="index.html">Home</a>
+                > <span class="truncate-40"><a
+                    href="d0c2cb2599cd25e168d8deb350efeae23688da6e2b1e4bfdf6e4e1275cd3b0dd.html">Acciones Lector Recursos</a></span>
+                > <span class="truncate-60"><a
+                    href="140b332cac7a9f7ef933c4fef7b80459349f1927bcc51463f34a6a50eb4fde01.html">Visualizar historial de lectura y reanudar en la misma p&aacute;gina </a></span>
+                > Screenshots
+            </span>
+        </div>
+        <div class="rightbg"></div>
+    </div>
+
+    <div class="clr"></div>
+
+    <!--/* starts second table*/-->
+<div>
+    <ul class="nav nav-tabs" role="tablist">
+        <li class="active">
+            <a href="#"><i class="bi bi-journal-check"></i> Overall Test Results</a>
+        </li>
+        <li >
+            <a href="capabilities.html"><i class="bi bi-journal-text"></i> Requirements</a>
+        </li>
+        <li >
+            <a href="7ea0a5e2d679b9deeda9910ae4a9bcd3a281e0d908303a9e16e486103e98880c.html"><i class="bi bi-chat-text"></i> Capabilities</a>
+        </li>
+        <li >
+            <a href="576946480b52ad056d6f5bddf874399c83582ecf90963cc074a14c70580e7d9f.html"><i class="bi bi-chat-text"></i> Features</a>
+        </li>
+    </ul>
+    <span class="date-and-time"><a href="build-info.html"><i class="bi bi-info-circle"></i></a> Report generated 23-05-2026 00:40</span>
+    <br style="clear:left"/>
+</div>
+
+    <div class="clr"></div>
+
+
+    <div id="contentbody">
+        <div class="titlebar">
+            <div class="story-title">
+                <table class="outcome-header">
+                    <tr>
+                        <td>
+                            <div>
+                                <h3 class="discreet-story-header">
+                                    <i class="fs-2 bi bi-chat-left-quote large-icon"></i>
+                                    <span class="story-header-title">Acciones Del Lector Sobre Recursos Readnow </span>
+                                    <span class="badge tag-badge" style="">Feature</span>
+                                </h3>
+
+                                <div class="discreet-requirement-narrative-title">
+                                Como lector de ReadNow<br />
+Quiero reseñar, marcar favoritos y consultar mi historial de lectura<br />
+Para interactuar con los recursos digitales de la biblioteca
+                                </div>
+                            </div>
+
+                        </td>
+                        <td valign="top" align="right">
+                            <p class="tag">
+                                <span class="badge tag-badge" style="background:default;"
+                                    <i class="bi bi-tag-fill"></i>&nbsp;<a class="tagLink" style="background:default;" href="114acf0203240cdf4d412065a11a573a4855a512faf89dcf601e15d55c92ed66.html">Lector-Recursos
+                                </a>
+                                </span>
+                            </p>
+                            <p class="tag">
+                                <span class="badge tag-badge" style="background:default;"
+                                    <i class="bi bi-tag-fill"></i>&nbsp;<a class="tagLink" style="background:default;" href="3ce388ea8511800032930896a3e5ba2c4f80e46f1a10b143b67009baf212c6a0.html">2 To 5 Minutes
+                                        (Duration)
+                                </a>
+                                </span>
+                            </p>
+                            <p class="tag">
+                                <span class="badge tag-badge" style="background:default;"
+                                    <i class="bi bi-tag-fill"></i>&nbsp;<a class="tagLink" style="background:default;" href="dd01cadf216f6863405a87ad940a6607f707f5441c63af77b997e13811bb77f0.html">No-2fa
+                                </a>
+                                </span>
+                            </p>
+                            <p class="tag">
+                                <span class="badge tag-badge" style="background:default;"
+                                    <i class="bi bi-tag-fill"></i>&nbsp;<a class="tagLink" style="background:default;" href="65a2df077748f74ccd607af4e962738958bdf672b0d6b0150ae42bcfa475044e.html">Smoke
+                                </a>
+                                </span>
+                            </p>
+                            <p class="tag">
+                                <span class="badge tag-badge" style="background:default;"
+                                    <i class="bi bi-tag-fill"></i>&nbsp;<a class="tagLink" style="background:default;" href="929acdb5954823a06da4364e734be3212994740b70c9c790af373c96d963f6f2.html">Requires-Credentials
+                                </a>
+                                </span>
+                            </p>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+            <div class="story-title">
+                <table class="outcome-header">
+                    <tr>
+                        <td colspan="2" class="test-title-bar">
+                            <span class="outcome-icon"><a href='##beforetable'><i class='bi bi-check-circle-fill success-icon fa-2x' title='SUCCESS'></i></a></span>
+                            <span class="test-case-title">
+                                <span class="success-color">Visualizar historial de lectura y reanudar en la misma p&aacute;gina
+                                    <span class="related-issue-title"></span>
+                                </span>
+                            </span>
+
+                        </td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="clr"></div>
+
+
+    <div id="beforetable"></div>
+    <div id="contenttilttle">
+    <!-- Swiper Carousel -->
+    <div class="swiper">
+        <div class="swiper-wrapper">
+                <div class="swiper-slide">
+                    <img src="a4e3178b4de0023e16395eccb7873a19ed2ba11520eb1e1dde6b2da01237a058.png" title=" When she logs in with valid credentials" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="a4e3178b4de0023e16395eccb7873a19ed2ba11520eb1e1dde6b2da01237a058.png" title=" she logs in with email 'larefav207@homvela.com'" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="a4e3178b4de0023e16395eccb7873a19ed2ba11520eb1e1dde6b2da01237a058.png" title=" she enters 'larefav207@homvela.com' into email field" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="04b5e41cb2ef957b1ae256241f135feb653cf2b0d5977861b0ee0a7148be2bc9.png" title=" she enters 'Karen4!' into password field" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="42490a587a04552888cae2096ee0b5a0b696429c143c69efb88f39eda5de6887.png" title=" she clicks on login submit button" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="42490a587a04552888cae2096ee0b5a0b696429c143c69efb88f39eda5de6887.png" title=" she logs in with email 'larefav207@homvela.com' (completed)" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="42490a587a04552888cae2096ee0b5a0b696429c143c69efb88f39eda5de6887.png" title=" When she logs in with valid credentials (completed)" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="761b2838be0ac0c030709dcf4e08c3d2aeb45690c7e02fd6b2f8dc7673aad18b.png" title=" Then she should be redirected to the catalog" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="761b2838be0ac0c030709dcf4e08c3d2aeb45690c7e02fd6b2f8dc7673aad18b.png" title=" she should see visibility of catalog navbar link that is true" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="761b2838be0ac0c030709dcf4e08c3d2aeb45690c7e02fd6b2f8dc7673aad18b.png" title=" Then she should be redirected to the catalog" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="830ca8bc89e898439150e4fbc7c7eeda32746cc1b41da9b9222e1ecb3b34f2cb.png" title=" When she opens the first digital resource from the catalog" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="830ca8bc89e898439150e4fbc7c7eeda32746cc1b41da9b9222e1ecb3b34f2cb.png" title=" she opens the first resource from the catalog" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="830ca8bc89e898439150e4fbc7c7eeda32746cc1b41da9b9222e1ecb3b34f2cb.png" title=" she clicks on first catalog resource card" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="42f49564a3c07f26ddf82c73ece100c2b8c15afe9a84ba65dd589ebe4ce57b98.png" title=" she opens the first resource from the catalog" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="42f49564a3c07f26ddf82c73ece100c2b8c15afe9a84ba65dd589ebe4ce57b98.png" title=" When she opens the first digital resource from the catalog" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="42f49564a3c07f26ddf82c73ece100c2b8c15afe9a84ba65dd589ebe4ce57b98.png" title=" And she remembers the current resource name" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="a98a8972a83a8f44d00a8c6fc83cd061211329b3e163e1a6a3a0d8e807cc4c2b.png" title=" And she reads the resource advancing pages and closes the reader" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="a98a8972a83a8f44d00a8c6fc83cd061211329b3e163e1a6a3a0d8e807cc4c2b.png" title=" she reads the resource, advances pages and closes the reader" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="a98a8972a83a8f44d00a8c6fc83cd061211329b3e163e1a6a3a0d8e807cc4c2b.png" title=" she clicks on read resource button" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="7a74c7022408d26d0a79674b36161e1161ff4520f5bfba78e19ff4da58d1ca38.png" title=" she waits for the pdf reader to be ready" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="7a74c7022408d26d0a79674b36161e1161ff4520f5bfba78e19ff4da58d1ca38.png" title=" she waits for pdf page controls when available" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="7a74c7022408d26d0a79674b36161e1161ff4520f5bfba78e19ff4da58d1ca38.png" title=" she waits for the pdf reader to be ready" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="b99fea83e7c08629b55aa7306b947acc4e4cd2970e205fa6832be273844ac6b5.png" title=" she advances at least one pdf page" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="b99fea83e7c08629b55aa7306b947acc4e4cd2970e205fa6832be273844ac6b5.png" title=" she clicks with javascript on pdf reader header close button" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="db361f535373abdb04414e58b8713d97471fc10d1775d58dae41ae16966747af.png" title=" she waits until the reader is closed and detail is visible" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="db361f535373abdb04414e58b8713d97471fc10d1775d58dae41ae16966747af.png" title=" she waits for reading progress to be saved" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="db361f535373abdb04414e58b8713d97471fc10d1775d58dae41ae16966747af.png" title=" she reads the resource, advances pages and closes the reader" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="db361f535373abdb04414e58b8713d97471fc10d1775d58dae41ae16966747af.png" title=" And she reads the resource advancing pages and closes the reader" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="1a9bf6c317940f36a80fa073901dc3ad9b4ce333bb439f71d38f9a85c3e152b7.png" title=" And she navigates to the reading history page" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="1a9bf6c317940f36a80fa073901dc3ad9b4ce333bb439f71d38f9a85c3e152b7.png" title=" she navigates to reading history from the navbar" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="1a9bf6c317940f36a80fa073901dc3ad9b4ce333bb439f71d38f9a85c3e152b7.png" title=" she clicks on history navbar link" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="1a9bf6c317940f36a80fa073901dc3ad9b4ce333bb439f71d38f9a85c3e152b7.png" title=" she navigates to reading history from the navbar" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="1a9bf6c317940f36a80fa073901dc3ad9b4ce333bb439f71d38f9a85c3e152b7.png" title=" And she navigates to the reading history page" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="1a9bf6c317940f36a80fa073901dc3ad9b4ce333bb439f71d38f9a85c3e152b7.png" title=" Then she should see the reading history page" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="1a9bf6c317940f36a80fa073901dc3ad9b4ce333bb439f71d38f9a85c3e152b7.png" title=" she should see visibility of reading history page title that is true" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="1a9bf6c317940f36a80fa073901dc3ad9b4ce333bb439f71d38f9a85c3e152b7.png" title=" Then she should see the reading history page" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="1a9bf6c317940f36a80fa073901dc3ad9b4ce333bb439f71d38f9a85c3e152b7.png" title=" And she should see the last read page for that resource in history" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="1a9bf6c317940f36a80fa073901dc3ad9b4ce333bb439f71d38f9a85c3e152b7.png" title=" she should see visibility of history row for La mudanza de los poderes that is true" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="1a9bf6c317940f36a80fa073901dc3ad9b4ce333bb439f71d38f9a85c3e152b7.png" title=" she waits until history shows page 43 for La mudanza de los poderes" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="1a9bf6c317940f36a80fa073901dc3ad9b4ce333bb439f71d38f9a85c3e152b7.png" title=" she should see the last read page number in history for La mudanza de los poderes that is equal to: &lt;43&gt;" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="1a9bf6c317940f36a80fa073901dc3ad9b4ce333bb439f71d38f9a85c3e152b7.png" title=" And she should see the last read page for that resource in history" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="22991f88cfc42bf69bc6027069b977bee7830d41e8a28974e0690dbeb951f6d3.png" title=" When she opens the resource from history and reads it again" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="22991f88cfc42bf69bc6027069b977bee7830d41e8a28974e0690dbeb951f6d3.png" title=" she opens a resource from reading history" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="22991f88cfc42bf69bc6027069b977bee7830d41e8a28974e0690dbeb951f6d3.png" title=" she clicks on history row for La mudanza de los poderes" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="42f49564a3c07f26ddf82c73ece100c2b8c15afe9a84ba65dd589ebe4ce57b98.png" title=" she opens a resource from reading history" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="e09642c1c0be03a5fad1da1b4460ea255f77938b8c53fa8c895b2ed14e9c5fc0.png" title=" she opens the reader again from resource detail" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="e09642c1c0be03a5fad1da1b4460ea255f77938b8c53fa8c895b2ed14e9c5fc0.png" title=" she clicks on read resource button" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="8db555549e97dd37fcfa9ed9c466a95dff1b5a41ce8eb5f06f73f01890541c99.png" title=" she waits for the pdf reader to be ready" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="8db555549e97dd37fcfa9ed9c466a95dff1b5a41ce8eb5f06f73f01890541c99.png" title=" she waits for pdf page controls when available" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="8db555549e97dd37fcfa9ed9c466a95dff1b5a41ce8eb5f06f73f01890541c99.png" title=" she waits for the pdf reader to be ready" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="8db555549e97dd37fcfa9ed9c466a95dff1b5a41ce8eb5f06f73f01890541c99.png" title=" she opens the reader again from resource detail" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="8db555549e97dd37fcfa9ed9c466a95dff1b5a41ce8eb5f06f73f01890541c99.png" title=" When she opens the resource from history and reads it again" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="8db555549e97dd37fcfa9ed9c466a95dff1b5a41ce8eb5f06f73f01890541c99.png" title=" Then she should resume reading at the same page shown in history" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="8db555549e97dd37fcfa9ed9c466a95dff1b5a41ce8eb5f06f73f01890541c99.png" title=" she should see visibility of fullscreen pdf reader overlay that is true" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="8db555549e97dd37fcfa9ed9c466a95dff1b5a41ce8eb5f06f73f01890541c99.png" title=" she waits until pdf reader shows page 43" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="8db555549e97dd37fcfa9ed9c466a95dff1b5a41ce8eb5f06f73f01890541c99.png" title=" she should see the current pdf page number that is equal to: &lt;43&gt;" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="8db555549e97dd37fcfa9ed9c466a95dff1b5a41ce8eb5f06f73f01890541c99.png" title=" Then she should resume reading at the same page shown in history" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="e7341dcbf4c235a655c20e177e9c0c6eb141d375c0f41473c092a926c4e55553.png" title=" Given Ana opens the ReadNow login page" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="e7341dcbf4c235a655c20e177e9c0c6eb141d375c0f41473c092a926c4e55553.png" title=" Ana opens the ReadNow login page" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="e7341dcbf4c235a655c20e177e9c0c6eb141d375c0f41473c092a926c4e55553.png" title=" Ana opens the Login page" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="e7341dcbf4c235a655c20e177e9c0c6eb141d375c0f41473c092a926c4e55553.png" title=" Then she should be redirected to the catalog" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="e7341dcbf4c235a655c20e177e9c0c6eb141d375c0f41473c092a926c4e55553.png" title=" she should see visibility of catalog navbar link that is true (completed)" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="e7341dcbf4c235a655c20e177e9c0c6eb141d375c0f41473c092a926c4e55553.png" title=" When she opens the first digital resource from the catalog" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="e7341dcbf4c235a655c20e177e9c0c6eb141d375c0f41473c092a926c4e55553.png" title=" she opens the first resource from the catalog" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="e7341dcbf4c235a655c20e177e9c0c6eb141d375c0f41473c092a926c4e55553.png" title=" she clicks on first catalog resource card (completed)" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="e7341dcbf4c235a655c20e177e9c0c6eb141d375c0f41473c092a926c4e55553.png" title=" And she remembers the current resource name (completed)" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="e7341dcbf4c235a655c20e177e9c0c6eb141d375c0f41473c092a926c4e55553.png" title=" And she reads the resource advancing pages and closes the reader" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="e7341dcbf4c235a655c20e177e9c0c6eb141d375c0f41473c092a926c4e55553.png" title=" she reads the resource, advances pages and closes the reader" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="e7341dcbf4c235a655c20e177e9c0c6eb141d375c0f41473c092a926c4e55553.png" title=" she clicks on read resource button (completed)" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="e7341dcbf4c235a655c20e177e9c0c6eb141d375c0f41473c092a926c4e55553.png" title=" she waits for the pdf reader to be ready" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="e7341dcbf4c235a655c20e177e9c0c6eb141d375c0f41473c092a926c4e55553.png" title=" she waits for pdf page controls when available (completed)" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="e7341dcbf4c235a655c20e177e9c0c6eb141d375c0f41473c092a926c4e55553.png" title=" she advances at least one pdf page (completed)" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="e7341dcbf4c235a655c20e177e9c0c6eb141d375c0f41473c092a926c4e55553.png" title=" she clicks with javascript on pdf reader header close button (completed)" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="e7341dcbf4c235a655c20e177e9c0c6eb141d375c0f41473c092a926c4e55553.png" title=" she waits until the reader is closed and detail is visible (completed)" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="e7341dcbf4c235a655c20e177e9c0c6eb141d375c0f41473c092a926c4e55553.png" title=" she waits for reading progress to be saved (completed)" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="e7341dcbf4c235a655c20e177e9c0c6eb141d375c0f41473c092a926c4e55553.png" title=" And she navigates to the reading history page" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="e7341dcbf4c235a655c20e177e9c0c6eb141d375c0f41473c092a926c4e55553.png" title=" she navigates to reading history from the navbar" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="e7341dcbf4c235a655c20e177e9c0c6eb141d375c0f41473c092a926c4e55553.png" title=" she clicks on history navbar link (completed)" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="e7341dcbf4c235a655c20e177e9c0c6eb141d375c0f41473c092a926c4e55553.png" title=" Then she should see the reading history page" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="e7341dcbf4c235a655c20e177e9c0c6eb141d375c0f41473c092a926c4e55553.png" title=" she should see visibility of reading history page title that is true (completed)" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="e7341dcbf4c235a655c20e177e9c0c6eb141d375c0f41473c092a926c4e55553.png" title=" And she should see the last read page for that resource in history" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="e7341dcbf4c235a655c20e177e9c0c6eb141d375c0f41473c092a926c4e55553.png" title=" she should see visibility of history row for La mudanza de los poderes that is true (completed)" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="e7341dcbf4c235a655c20e177e9c0c6eb141d375c0f41473c092a926c4e55553.png" title=" she waits until history shows page 43 for La mudanza de los poderes (completed)" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="e7341dcbf4c235a655c20e177e9c0c6eb141d375c0f41473c092a926c4e55553.png" title=" she should see the last read page number in history for La mudanza de los poderes that is equal to: &lt;43&gt; (completed)" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="e7341dcbf4c235a655c20e177e9c0c6eb141d375c0f41473c092a926c4e55553.png" title=" When she opens the resource from history and reads it again" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="e7341dcbf4c235a655c20e177e9c0c6eb141d375c0f41473c092a926c4e55553.png" title=" she opens a resource from reading history" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="e7341dcbf4c235a655c20e177e9c0c6eb141d375c0f41473c092a926c4e55553.png" title=" she clicks on history row for La mudanza de los poderes (completed)" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="e7341dcbf4c235a655c20e177e9c0c6eb141d375c0f41473c092a926c4e55553.png" title=" she opens the reader again from resource detail" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="e7341dcbf4c235a655c20e177e9c0c6eb141d375c0f41473c092a926c4e55553.png" title=" she clicks on read resource button (completed)" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="e7341dcbf4c235a655c20e177e9c0c6eb141d375c0f41473c092a926c4e55553.png" title=" she waits for the pdf reader to be ready" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="e7341dcbf4c235a655c20e177e9c0c6eb141d375c0f41473c092a926c4e55553.png" title=" she waits for pdf page controls when available (completed)" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="e7341dcbf4c235a655c20e177e9c0c6eb141d375c0f41473c092a926c4e55553.png" title=" Then she should resume reading at the same page shown in history" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="e7341dcbf4c235a655c20e177e9c0c6eb141d375c0f41473c092a926c4e55553.png" title=" she should see visibility of fullscreen pdf reader overlay that is true (completed)" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="e7341dcbf4c235a655c20e177e9c0c6eb141d375c0f41473c092a926c4e55553.png" title=" she waits until pdf reader shows page 43 (completed)" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="e7341dcbf4c235a655c20e177e9c0c6eb141d375c0f41473c092a926c4e55553.png" title=" she should see the current pdf page number that is equal to: <43> (completed): <span class='success-color'>SUCCESS</span>" width="0" />
+                </div>
+        </div>
+        <div class="swiper-button-prev"></div>
+        <div class="swiper-button-next"></div>
+        <div class="swiper-pagination"></div>
+    </div>
+</div>
+<div id="beforefooter"></div>
+<div id="bottomfooter">
+    <span class="version">Serenity BDD version 5.3.7</span>
+</div>
+</body>
+</html>

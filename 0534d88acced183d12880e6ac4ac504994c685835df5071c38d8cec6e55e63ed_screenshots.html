@@ -1,0 +1,448 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+        "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+    <title>Screenshots</title>
+
+    <link rel="shortcut icon" type="image/x-icon" href="favicon.ico">
+<link rel="apple-touch-icon" sizes="57x57" href="apple-icon-57x57.png">
+<link rel="apple-touch-icon" sizes="60x60" href="apple-icon-60x60.png">
+<link rel="apple-touch-icon" sizes="72x72" href="apple-icon-72x72.png">
+<link rel="apple-touch-icon" sizes="76x76" href="apple-icon-76x76.png">
+<link rel="apple-touch-icon" sizes="114x114" href="apple-icon-114x114.png">
+<link rel="apple-touch-icon" sizes="120x120" href="apple-icon-120x120.png">
+<link rel="apple-touch-icon" sizes="144x144" href="apple-icon-144x144.png">
+<link rel="apple-touch-icon" sizes="152x152" href="apple-icon-152x152.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-icon-180x180.png">
+<link rel="icon" type="image/png" sizes="192x192"  href="android-icon-192x192.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="96x96" href="favicon-96x96.png">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+<meta name="msapplication-TileColor" content="#ffffff">
+<meta name="msapplication-TileImage" content="/ms-icon-144x144.png">
+<meta name="theme-color" content="#ffffff"><link rel="stylesheet" href="bootstrap-icons/bootstrap-icons.css">
+<!-- JQuery -->
+<script type="text/javascript" src="scripts/jquery-3.7.1.min.js"></script><!-- Required Stylesheets -->
+<link href="bootstrap-treeview/dist/bootstrap-treeview.min.css" rel="stylesheet">
+
+<!-- Required Javascript -->
+<script src="bootstrap-treeview/dist/bootstrap-treeview.min.js"></script><!-- DataTables -->
+<link type="text/css" href="datatables/2.3.1/datatables.min.css" rel="stylesheet" />
+<script type="text/javascript" src="datatables/2.3.1/datatables.min.js"></script>
+<script type="text/javascript" src="datatables/2.3.1/time-elapsed-dhms.js"></script>
+
+<link href="bootstrap/css/bootstrap.min.css" rel="stylesheet">
+<script src="bootstrap/js/bootstrap.min.js"></script>
+
+
+<script>
+    jQuery.fn.dataTable.ext.type.order['time-elapsed-dhms-pre'] = function(data) {
+
+        var matches = data.match(/^(\d+(?:\.\d+)?)\s*([a-z]+)/i);
+        var multipliers = {
+            ms: 1,
+            s: 1000,
+            m: 60000,
+            h: 3600000,
+            d: 86400000
+        };
+
+        if (matches) {
+            var multiplier = multipliers[matches[2].toLowerCase()];
+            return parseFloat(matches[1]) * multiplier;
+        } else {
+            return -1;
+        };
+    };
+</script>
+<link rel="stylesheet" href="css/core.css"/>
+<link rel="stylesheet" href="css/link.css"/>
+<link type="text/css" media="screen" href="css/screen.css" rel="Stylesheet"/>
+<!--CHART.JS-->
+<script src="chartjs/chart.js"></script>
+<script src="chartjs/chartjs-plugin-datalabels@2.0.0.min.js"></script>
+<script src="chartjs/patternomaly.min.js"></script>
+<script>
+    // Register the plugin to all charts:
+    Chart.register(ChartDataLabels);
+</script>
+
+    <!-- Swiper.js local styles and script -->
+    <link rel="stylesheet" href="swiper/swiper-bundle.min.css" />
+    <script src="swiper/swiper-bundle.min.js"></script>
+
+    <script type="text/javascript">
+        document.addEventListener("DOMContentLoaded", function () {
+            const urlParams = new URLSearchParams(window.location.search);
+            const startIndex = parseInt(urlParams.get("screenshot")) || 0;
+
+            new Swiper('.swiper', {
+                initialSlide: startIndex,
+                effect: 'fade',
+                speed: 200,
+                pagination: {
+                    el: ".swiper-pagination",
+                    clickable: true,
+                    renderBullet: function (index, className) {
+                        return '<span class="' + className + '">' + (index + 1) + "</span>";
+                    },
+                    dynamicBullets: true,
+                    dynamicMainBullets: 3  // Shows 3 main bullets + 2 smaller ones on sides
+                },
+                navigation: {
+                    nextEl: '.swiper-button-next',
+                    prevEl: '.swiper-button-prev'
+                },
+                keyboard: {
+                    enabled: true,
+                    onlyInViewport: true
+                }
+            });
+        });
+    </script>
+
+    <style>
+        .swiper {
+            width: 100%;
+            max-width: 800px;
+            margin: 20px auto;
+        }
+        .swiper-slide img {
+            width: 100%;
+            height: auto;
+            object-fit: contain;
+        }
+
+        .swiper-slide img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .swiper-pagination-bullet {
+            width: 20px;
+            height: 20px;
+            text-align: center;
+            line-height: 20px;
+            font-size: 12px;
+            color: #000;
+            opacity: 1;
+            background: lightgrey;
+        }
+
+        .swiper-pagination-bullet-active {
+            color: #fff;
+            background: #007aff;
+        }
+    </style>
+</head>
+
+<body>
+<div id="topheader">
+    <div id="topbanner">
+        <div id="logo"><a href="index.html"><img src="images/serenity-logo.png" border="0"/></a></div>
+        <div id="projectname-banner" style="float:right">
+            <span class="projectname">
+                <span class="projecttitle">Serenity BDD Report</span>
+                <span class="projectsubtitle"></span>
+            </span>
+        </div>
+    </div>
+</div>
+
+<div class="middlecontent">
+    <div id="contenttop">
+        <div class="middlebg">
+            <span class="breadcrumbs">
+                <a href="index.html">Home</a>
+                > <span class="truncate-40"><a
+                    href="0d5f983365d8e1da97ec25e162a458c5e5fd97a66831883a846a7f5f80dc8ba5.html">Gestionar Pqr</a></span>
+                > <span class="truncate-60"><a
+                    href="0534d88acced183d12880e6ac4ac504994c685835df5071c38d8cec6e55e63ed.html">No crear PQR sin completar campos obligatorios </a></span>
+                > Screenshots
+            </span>
+        </div>
+        <div class="rightbg"></div>
+    </div>
+
+    <div class="clr"></div>
+
+    <!--/* starts second table*/-->
+<div>
+    <ul class="nav nav-tabs" role="tablist">
+        <li class="active">
+            <a href="#"><i class="bi bi-journal-check"></i> Overall Test Results</a>
+        </li>
+        <li >
+            <a href="capabilities.html"><i class="bi bi-journal-text"></i> Requirements</a>
+        </li>
+        <li >
+            <a href="7ea0a5e2d679b9deeda9910ae4a9bcd3a281e0d908303a9e16e486103e98880c.html"><i class="bi bi-chat-text"></i> Capabilities</a>
+        </li>
+        <li >
+            <a href="576946480b52ad056d6f5bddf874399c83582ecf90963cc074a14c70580e7d9f.html"><i class="bi bi-chat-text"></i> Features</a>
+        </li>
+    </ul>
+    <span class="date-and-time"><a href="build-info.html"><i class="bi bi-info-circle"></i></a> Report generated 23-05-2026 00:39</span>
+    <br style="clear:left"/>
+</div>
+
+    <div class="clr"></div>
+
+
+    <div id="contentbody">
+        <div class="titlebar">
+            <div class="story-title">
+                <table class="outcome-header">
+                    <tr>
+                        <td>
+                            <div>
+                                <h3 class="discreet-story-header">
+                                    <i class="fs-2 bi bi-chat-left-quote large-icon"></i>
+                                    <span class="story-header-title">Gestión De PQR Readnow </span>
+                                    <span class="badge tag-badge" style="">Feature</span>
+                                </h3>
+
+                                <div class="discreet-requirement-narrative-title">
+                                Como lector o administrador de ReadNow<br />
+Quiero registrar y gestionar peticiones, quejas, reclamos y sugerencias<br />
+Para comunicarme con la biblioteca y dar seguimiento a mis solicitudes
+                                </div>
+                            </div>
+
+                        </td>
+                        <td valign="top" align="right">
+                            <p class="tag">
+                                <span class="badge tag-badge" style="background:default;"
+                                    <i class="bi bi-tag-fill"></i>&nbsp;<a class="tagLink" style="background:default;" href="6c5512236937b92cd7a296b24edb966c2bd94be46b8910f8b129a42d6150eb25.html">1 To 10 Seconds
+                                        (Duration)
+                                </a>
+                                </span>
+                            </p>
+                            <p class="tag">
+                                <span class="badge tag-badge" style="background:default;"
+                                    <i class="bi bi-tag-fill"></i>&nbsp;<a class="tagLink" style="background:default;" href="dd01cadf216f6863405a87ad940a6607f707f5441c63af77b997e13811bb77f0.html">No-2fa
+                                </a>
+                                </span>
+                            </p>
+                            <p class="tag">
+                                <span class="badge tag-badge" style="background:default;"
+                                    <i class="bi bi-tag-fill"></i>&nbsp;<a class="tagLink" style="background:default;" href="929acdb5954823a06da4364e734be3212994740b70c9c790af373c96d963f6f2.html">Requires-Credentials
+                                </a>
+                                </span>
+                            </p>
+                            <p class="tag">
+                                <span class="badge tag-badge" style="background:default;"
+                                    <i class="bi bi-tag-fill"></i>&nbsp;<a class="tagLink" style="background:default;" href="f0deb2cc20e36362b29c478efc369bf729a8d54ef86b6f409c0ed82a12562d2c.html">Pqr
+                                </a>
+                                </span>
+                            </p>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+            <div class="story-title">
+                <table class="outcome-header">
+                    <tr>
+                        <td colspan="2" class="test-title-bar">
+                            <span class="outcome-icon"><a href='##beforetable'><i class='bi bi-check-circle-fill success-icon fa-2x' title='SUCCESS'></i></a></span>
+                            <span class="test-case-title">
+                                <span class="success-color">No crear PQR sin completar campos obligatorios
+                                    <span class="related-issue-title"></span>
+                                </span>
+                            </span>
+
+                        </td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="clr"></div>
+
+
+    <div id="beforetable"></div>
+    <div id="contenttilttle">
+    <!-- Swiper Carousel -->
+    <div class="swiper">
+        <div class="swiper-wrapper">
+                <div class="swiper-slide">
+                    <img src="280afcb4d914f24b9cf15d91cac180ecdb66ee200e1a6fd365e584b290c90265.png" title=" Given Ana opens the ReadNow login page" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="280afcb4d914f24b9cf15d91cac180ecdb66ee200e1a6fd365e584b290c90265.png" title=" Ana opens the ReadNow login page" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="280afcb4d914f24b9cf15d91cac180ecdb66ee200e1a6fd365e584b290c90265.png" title=" Ana opens the Login page" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="280afcb4d914f24b9cf15d91cac180ecdb66ee200e1a6fd365e584b290c90265.png" title=" Ana opens the ReadNow login page" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="280afcb4d914f24b9cf15d91cac180ecdb66ee200e1a6fd365e584b290c90265.png" title=" Given Ana opens the ReadNow login page" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="50ba33b7b7f3d8250de8fa641f3c4b16d0fb60aec57c039741d0c02434b7b308.png" title=" When she logs in with valid credentials" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="50ba33b7b7f3d8250de8fa641f3c4b16d0fb60aec57c039741d0c02434b7b308.png" title=" she logs in with email 'larefav207@homvela.com'" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="50ba33b7b7f3d8250de8fa641f3c4b16d0fb60aec57c039741d0c02434b7b308.png" title=" she enters 'larefav207@homvela.com' into email field" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="41dcf841e619fceb624df5e3a8469f041a48a563b88c99fb63a478b780988418.png" title=" she enters 'Karen4!' into password field" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="3805bb0e8590ee2d837c3c432bbdd0c5d389f3c3a889e9ac0aeea86f795c9134.png" title=" she clicks on login submit button" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="3805bb0e8590ee2d837c3c432bbdd0c5d389f3c3a889e9ac0aeea86f795c9134.png" title=" she logs in with email 'larefav207@homvela.com'" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="3805bb0e8590ee2d837c3c432bbdd0c5d389f3c3a889e9ac0aeea86f795c9134.png" title=" When she logs in with valid credentials" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="3bd8cf87d1b0b5ee43f7e5685f12a7607fda2a7af57cd8fef2f525449c787e5f.png" title=" And she navigates to the PQR page" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="3bd8cf87d1b0b5ee43f7e5685f12a7607fda2a7af57cd8fef2f525449c787e5f.png" title=" she navigates to the PQR page from the navbar" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="3bd8cf87d1b0b5ee43f7e5685f12a7607fda2a7af57cd8fef2f525449c787e5f.png" title=" she clicks on reader PQR navbar link" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="3bd8cf87d1b0b5ee43f7e5685f12a7607fda2a7af57cd8fef2f525449c787e5f.png" title=" she navigates to the PQR page from the navbar" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="3bd8cf87d1b0b5ee43f7e5685f12a7607fda2a7af57cd8fef2f525449c787e5f.png" title=" And she navigates to the PQR page" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="abc96a51ccc0749474d0caebab98ebe3fea298980cab26d059c32f6be968fdea.png" title=" When she tries to submit a new PQR without required fields" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="abc96a51ccc0749474d0caebab98ebe3fea298980cab26d059c32f6be968fdea.png" title=" she tries to submit a new PQR without required fields" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="abc96a51ccc0749474d0caebab98ebe3fea298980cab26d059c32f6be968fdea.png" title=" she opens the new PQR form" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="abc96a51ccc0749474d0caebab98ebe3fea298980cab26d059c32f6be968fdea.png" title=" she clicks on new PQR button" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="abc96a51ccc0749474d0caebab98ebe3fea298980cab26d059c32f6be968fdea.png" title=" she opens the new PQR form" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="abc96a51ccc0749474d0caebab98ebe3fea298980cab26d059c32f6be968fdea.png" title=" she clears field PQR subject field" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="abc96a51ccc0749474d0caebab98ebe3fea298980cab26d059c32f6be968fdea.png" title=" she clears field PQR description field" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="b6ffb05165a490ef17ae1cb38b8bf9d7c3b97d2b34d2e3ea41f62ded1fc9a1c7.png" title=" she clicks on submit PQR button" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="b6ffb05165a490ef17ae1cb38b8bf9d7c3b97d2b34d2e3ea41f62ded1fc9a1c7.png" title=" she tries to submit a new PQR without required fields" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="b6ffb05165a490ef17ae1cb38b8bf9d7c3b97d2b34d2e3ea41f62ded1fc9a1c7.png" title=" When she tries to submit a new PQR without required fields" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="b6ffb05165a490ef17ae1cb38b8bf9d7c3b97d2b34d2e3ea41f62ded1fc9a1c7.png" title=" Then she should see a PQR form validation error" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="b6ffb05165a490ef17ae1cb38b8bf9d7c3b97d2b34d2e3ea41f62ded1fc9a1c7.png" title=" she should see text of PQR modal validation error that contains (ignoring case): &lt;[Completa el asunto y la descripci&oacute;n]&gt;" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="b6ffb05165a490ef17ae1cb38b8bf9d7c3b97d2b34d2e3ea41f62ded1fc9a1c7.png" title=" Then she should see a PQR form validation error" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="b6ffb05165a490ef17ae1cb38b8bf9d7c3b97d2b34d2e3ea41f62ded1fc9a1c7.png" title=" And she should see that the new PQR form remains open" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="b6ffb05165a490ef17ae1cb38b8bf9d7c3b97d2b34d2e3ea41f62ded1fc9a1c7.png" title=" she should see visibility of new PQR modal title that is true" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="b6ffb05165a490ef17ae1cb38b8bf9d7c3b97d2b34d2e3ea41f62ded1fc9a1c7.png" title=" And she should see that the new PQR form remains open" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="e7341dcbf4c235a655c20e177e9c0c6eb141d375c0f41473c092a926c4e55553.png" title=" Given Ana opens the ReadNow login page" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="e7341dcbf4c235a655c20e177e9c0c6eb141d375c0f41473c092a926c4e55553.png" title=" Ana opens the ReadNow login page" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="e7341dcbf4c235a655c20e177e9c0c6eb141d375c0f41473c092a926c4e55553.png" title=" Ana opens the Login page (completed)" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="e7341dcbf4c235a655c20e177e9c0c6eb141d375c0f41473c092a926c4e55553.png" title=" When she logs in with valid credentials" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="e7341dcbf4c235a655c20e177e9c0c6eb141d375c0f41473c092a926c4e55553.png" title=" she logs in with email 'larefav207@homvela.com'" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="e7341dcbf4c235a655c20e177e9c0c6eb141d375c0f41473c092a926c4e55553.png" title=" she enters 'larefav207@homvela.com' into email field (completed)" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="e7341dcbf4c235a655c20e177e9c0c6eb141d375c0f41473c092a926c4e55553.png" title=" she enters 'Karen4!' into password field (completed)" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="e7341dcbf4c235a655c20e177e9c0c6eb141d375c0f41473c092a926c4e55553.png" title=" she clicks on login submit button (completed)" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="e7341dcbf4c235a655c20e177e9c0c6eb141d375c0f41473c092a926c4e55553.png" title=" And she navigates to the PQR page" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="e7341dcbf4c235a655c20e177e9c0c6eb141d375c0f41473c092a926c4e55553.png" title=" she navigates to the PQR page from the navbar" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="e7341dcbf4c235a655c20e177e9c0c6eb141d375c0f41473c092a926c4e55553.png" title=" she clicks on reader PQR navbar link (completed)" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="e7341dcbf4c235a655c20e177e9c0c6eb141d375c0f41473c092a926c4e55553.png" title=" When she tries to submit a new PQR without required fields" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="e7341dcbf4c235a655c20e177e9c0c6eb141d375c0f41473c092a926c4e55553.png" title=" she tries to submit a new PQR without required fields" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="e7341dcbf4c235a655c20e177e9c0c6eb141d375c0f41473c092a926c4e55553.png" title=" she opens the new PQR form" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="e7341dcbf4c235a655c20e177e9c0c6eb141d375c0f41473c092a926c4e55553.png" title=" she clicks on new PQR button (completed)" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="e7341dcbf4c235a655c20e177e9c0c6eb141d375c0f41473c092a926c4e55553.png" title=" she clears field PQR subject field (completed)" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="e7341dcbf4c235a655c20e177e9c0c6eb141d375c0f41473c092a926c4e55553.png" title=" she clears field PQR description field (completed)" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="e7341dcbf4c235a655c20e177e9c0c6eb141d375c0f41473c092a926c4e55553.png" title=" she clicks on submit PQR button (completed)" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="e7341dcbf4c235a655c20e177e9c0c6eb141d375c0f41473c092a926c4e55553.png" title=" Then she should see a PQR form validation error" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="e7341dcbf4c235a655c20e177e9c0c6eb141d375c0f41473c092a926c4e55553.png" title=" she should see text of PQR modal validation error that contains (ignoring case): &lt;[Completa el asunto y la descripci&oacute;n]&gt; (completed)" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="e7341dcbf4c235a655c20e177e9c0c6eb141d375c0f41473c092a926c4e55553.png" title=" And she should see that the new PQR form remains open" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="e7341dcbf4c235a655c20e177e9c0c6eb141d375c0f41473c092a926c4e55553.png" title=" she should see visibility of new PQR modal title that is true (completed): <span class='success-color'>SUCCESS</span>" width="0" />
+                </div>
+        </div>
+        <div class="swiper-button-prev"></div>
+        <div class="swiper-button-next"></div>
+        <div class="swiper-pagination"></div>
+    </div>
+</div>
+<div id="beforefooter"></div>
+<div id="bottomfooter">
+    <span class="version">Serenity BDD version 5.3.7</span>
+</div>
+</body>
+</html>

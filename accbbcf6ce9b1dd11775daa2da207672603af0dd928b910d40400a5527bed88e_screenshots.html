@@ -1,0 +1,580 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+        "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+    <title>Screenshots</title>
+
+    <link rel="shortcut icon" type="image/x-icon" href="favicon.ico">
+<link rel="apple-touch-icon" sizes="57x57" href="apple-icon-57x57.png">
+<link rel="apple-touch-icon" sizes="60x60" href="apple-icon-60x60.png">
+<link rel="apple-touch-icon" sizes="72x72" href="apple-icon-72x72.png">
+<link rel="apple-touch-icon" sizes="76x76" href="apple-icon-76x76.png">
+<link rel="apple-touch-icon" sizes="114x114" href="apple-icon-114x114.png">
+<link rel="apple-touch-icon" sizes="120x120" href="apple-icon-120x120.png">
+<link rel="apple-touch-icon" sizes="144x144" href="apple-icon-144x144.png">
+<link rel="apple-touch-icon" sizes="152x152" href="apple-icon-152x152.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-icon-180x180.png">
+<link rel="icon" type="image/png" sizes="192x192"  href="android-icon-192x192.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="96x96" href="favicon-96x96.png">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+<meta name="msapplication-TileColor" content="#ffffff">
+<meta name="msapplication-TileImage" content="/ms-icon-144x144.png">
+<meta name="theme-color" content="#ffffff"><link rel="stylesheet" href="bootstrap-icons/bootstrap-icons.css">
+<!-- JQuery -->
+<script type="text/javascript" src="scripts/jquery-3.7.1.min.js"></script><!-- Required Stylesheets -->
+<link href="bootstrap-treeview/dist/bootstrap-treeview.min.css" rel="stylesheet">
+
+<!-- Required Javascript -->
+<script src="bootstrap-treeview/dist/bootstrap-treeview.min.js"></script><!-- DataTables -->
+<link type="text/css" href="datatables/2.3.1/datatables.min.css" rel="stylesheet" />
+<script type="text/javascript" src="datatables/2.3.1/datatables.min.js"></script>
+<script type="text/javascript" src="datatables/2.3.1/time-elapsed-dhms.js"></script>
+
+<link href="bootstrap/css/bootstrap.min.css" rel="stylesheet">
+<script src="bootstrap/js/bootstrap.min.js"></script>
+
+
+<script>
+    jQuery.fn.dataTable.ext.type.order['time-elapsed-dhms-pre'] = function(data) {
+
+        var matches = data.match(/^(\d+(?:\.\d+)?)\s*([a-z]+)/i);
+        var multipliers = {
+            ms: 1,
+            s: 1000,
+            m: 60000,
+            h: 3600000,
+            d: 86400000
+        };
+
+        if (matches) {
+            var multiplier = multipliers[matches[2].toLowerCase()];
+            return parseFloat(matches[1]) * multiplier;
+        } else {
+            return -1;
+        };
+    };
+</script>
+<link rel="stylesheet" href="css/core.css"/>
+<link rel="stylesheet" href="css/link.css"/>
+<link type="text/css" media="screen" href="css/screen.css" rel="Stylesheet"/>
+<!--CHART.JS-->
+<script src="chartjs/chart.js"></script>
+<script src="chartjs/chartjs-plugin-datalabels@2.0.0.min.js"></script>
+<script src="chartjs/patternomaly.min.js"></script>
+<script>
+    // Register the plugin to all charts:
+    Chart.register(ChartDataLabels);
+</script>
+
+    <!-- Swiper.js local styles and script -->
+    <link rel="stylesheet" href="swiper/swiper-bundle.min.css" />
+    <script src="swiper/swiper-bundle.min.js"></script>
+
+    <script type="text/javascript">
+        document.addEventListener("DOMContentLoaded", function () {
+            const urlParams = new URLSearchParams(window.location.search);
+            const startIndex = parseInt(urlParams.get("screenshot")) || 0;
+
+            new Swiper('.swiper', {
+                initialSlide: startIndex,
+                effect: 'fade',
+                speed: 200,
+                pagination: {
+                    el: ".swiper-pagination",
+                    clickable: true,
+                    renderBullet: function (index, className) {
+                        return '<span class="' + className + '">' + (index + 1) + "</span>";
+                    },
+                    dynamicBullets: true,
+                    dynamicMainBullets: 3  // Shows 3 main bullets + 2 smaller ones on sides
+                },
+                navigation: {
+                    nextEl: '.swiper-button-next',
+                    prevEl: '.swiper-button-prev'
+                },
+                keyboard: {
+                    enabled: true,
+                    onlyInViewport: true
+                }
+            });
+        });
+    </script>
+
+    <style>
+        .swiper {
+            width: 100%;
+            max-width: 800px;
+            margin: 20px auto;
+        }
+        .swiper-slide img {
+            width: 100%;
+            height: auto;
+            object-fit: contain;
+        }
+
+        .swiper-slide img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .swiper-pagination-bullet {
+            width: 20px;
+            height: 20px;
+            text-align: center;
+            line-height: 20px;
+            font-size: 12px;
+            color: #000;
+            opacity: 1;
+            background: lightgrey;
+        }
+
+        .swiper-pagination-bullet-active {
+            color: #fff;
+            background: #007aff;
+        }
+    </style>
+</head>
+
+<body>
+<div id="topheader">
+    <div id="topbanner">
+        <div id="logo"><a href="index.html"><img src="images/serenity-logo.png" border="0"/></a></div>
+        <div id="projectname-banner" style="float:right">
+            <span class="projectname">
+                <span class="projecttitle">Serenity BDD Report</span>
+                <span class="projectsubtitle"></span>
+            </span>
+        </div>
+    </div>
+</div>
+
+<div class="middlecontent">
+    <div id="contenttop">
+        <div class="middlebg">
+            <span class="breadcrumbs">
+                <a href="index.html">Home</a>
+                > <span class="truncate-40"><a
+                    href="8b61eef1e8ed7c3a8724f1031f495f699341fc430712a6a94a4b65bfbffac3d2.html">Gestionar Recursos</a></span>
+                > <span class="truncate-60"><a
+                    href="accbbcf6ce9b1dd11775daa2da207672603af0dd928b910d40400a5527bed88e.html">Actualizar recurso como administrador </a></span>
+                > Screenshots
+            </span>
+        </div>
+        <div class="rightbg"></div>
+    </div>
+
+    <div class="clr"></div>
+
+    <!--/* starts second table*/-->
+<div>
+    <ul class="nav nav-tabs" role="tablist">
+        <li class="active">
+            <a href="#"><i class="bi bi-journal-check"></i> Overall Test Results</a>
+        </li>
+        <li >
+            <a href="capabilities.html"><i class="bi bi-journal-text"></i> Requirements</a>
+        </li>
+        <li >
+            <a href="7ea0a5e2d679b9deeda9910ae4a9bcd3a281e0d908303a9e16e486103e98880c.html"><i class="bi bi-chat-text"></i> Capabilities</a>
+        </li>
+        <li >
+            <a href="576946480b52ad056d6f5bddf874399c83582ecf90963cc074a14c70580e7d9f.html"><i class="bi bi-chat-text"></i> Features</a>
+        </li>
+    </ul>
+    <span class="date-and-time"><a href="build-info.html"><i class="bi bi-info-circle"></i></a> Report generated 23-05-2026 00:44</span>
+    <br style="clear:left"/>
+</div>
+
+    <div class="clr"></div>
+
+
+    <div id="contentbody">
+        <div class="titlebar">
+            <div class="story-title">
+                <table class="outcome-header">
+                    <tr>
+                        <td>
+                            <div>
+                                <h3 class="discreet-story-header">
+                                    <i class="fs-2 bi bi-chat-left-quote large-icon"></i>
+                                    <span class="story-header-title">Gestionar Recursos Digitales Readnow </span>
+                                    <span class="badge tag-badge" style="">Feature</span>
+                                </h3>
+
+                                <div class="discreet-requirement-narrative-title">
+                                Como administrador o lector de ReadNow<br />
+Quiero gestionar y consumir recursos digitales en la biblioteca<br />
+Para mantener el catálogo y acceder al contenido
+                                </div>
+                            </div>
+
+                        </td>
+                        <td valign="top" align="right">
+                            <p class="tag">
+                                <span class="badge tag-badge" style="background:default;"
+                                    <i class="bi bi-tag-fill"></i>&nbsp;<a class="tagLink" style="background:default;" href="c68fd6639ab29c4b0ac02a78bc39f4e22557bcaa40ef14c903ac0e584626edfe.html">1 To 2 Minutes
+                                        (Duration)
+                                </a>
+                                </span>
+                            </p>
+                            <p class="tag">
+                                <span class="badge tag-badge" style="background:default;"
+                                    <i class="bi bi-tag-fill"></i>&nbsp;<a class="tagLink" style="background:default;" href="e74d3a7aedd225e64898a22446ada498af788460239f4ca16c359a6a20dfea8a.html">Requires-Admin-Credentials
+                                </a>
+                                </span>
+                            </p>
+                            <p class="tag">
+                                <span class="badge tag-badge" style="background:default;"
+                                    <i class="bi bi-tag-fill"></i>&nbsp;<a class="tagLink" style="background:default;" href="dd01cadf216f6863405a87ad940a6607f707f5441c63af77b997e13811bb77f0.html">No-2fa
+                                </a>
+                                </span>
+                            </p>
+                            <p class="tag">
+                                <span class="badge tag-badge" style="background:default;"
+                                    <i class="bi bi-tag-fill"></i>&nbsp;<a class="tagLink" style="background:default;" href="63044b7c67f8f003c59586a59b86dc6c0c6cb29dd8c51509bca5ffb99163b22d.html">Recursos
+                                </a>
+                                </span>
+                            </p>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+            <div class="story-title">
+                <table class="outcome-header">
+                    <tr>
+                        <td colspan="2" class="test-title-bar">
+                            <span class="outcome-icon"><a href='##beforetable'><i class='bi bi-check-circle-fill success-icon fa-2x' title='SUCCESS'></i></a></span>
+                            <span class="test-case-title">
+                                <span class="success-color">Actualizar recurso como administrador
+                                    <span class="related-issue-title"></span>
+                                </span>
+                            </span>
+
+                        </td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="clr"></div>
+
+
+    <div id="beforetable"></div>
+    <div id="contenttilttle">
+    <!-- Swiper Carousel -->
+    <div class="swiper">
+        <div class="swiper-wrapper">
+                <div class="swiper-slide">
+                    <img src="280afcb4d914f24b9cf15d91cac180ecdb66ee200e1a6fd365e584b290c90265.png" title=" Given Ana opens the ReadNow login page" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="280afcb4d914f24b9cf15d91cac180ecdb66ee200e1a6fd365e584b290c90265.png" title=" Ana opens the ReadNow login page" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="280afcb4d914f24b9cf15d91cac180ecdb66ee200e1a6fd365e584b290c90265.png" title=" Ana opens the Login page" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="280afcb4d914f24b9cf15d91cac180ecdb66ee200e1a6fd365e584b290c90265.png" title=" Ana opens the ReadNow login page" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="280afcb4d914f24b9cf15d91cac180ecdb66ee200e1a6fd365e584b290c90265.png" title=" Given Ana opens the ReadNow login page" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="e3c3c2fbd93aecac74bd3d53b2e531eea226f0131a39fbbdeeb7830defe5b136.png" title=" When she logs in with admin credentials" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="e3c3c2fbd93aecac74bd3d53b2e531eea226f0131a39fbbdeeb7830defe5b136.png" title=" she logs in with email 'ortegaandresfelipe924@gmail.com'" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="e3c3c2fbd93aecac74bd3d53b2e531eea226f0131a39fbbdeeb7830defe5b136.png" title=" she enters 'ortegaandresfelipe924@gmail.com' into email field" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="fa2784dea33d3fb8b1967d9f25ffe7b29e7970f19942de0f6409920fbcbb1a21.png" title=" she enters 'Admin123!' into password field" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="67507c2f829acc8446574a56e4259ded7ab78c9bf1767aa81090d5a0ac2d528b.png" title=" she clicks on login submit button" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="67507c2f829acc8446574a56e4259ded7ab78c9bf1767aa81090d5a0ac2d528b.png" title=" she logs in with email 'ortegaandresfelipe924@gmail.com'" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="67507c2f829acc8446574a56e4259ded7ab78c9bf1767aa81090d5a0ac2d528b.png" title=" When she logs in with admin credentials" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="1d694529134a729a47a994be7686d205123563d65ccb91ca517d96052dca9842.png" title=" And she navigates to admin resources management" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="1d694529134a729a47a994be7686d205123563d65ccb91ca517d96052dca9842.png" title=" she navigates to admin resources management" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="1d694529134a729a47a994be7686d205123563d65ccb91ca517d96052dca9842.png" title=" she clicks on admin manage resources link" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="1d694529134a729a47a994be7686d205123563d65ccb91ca517d96052dca9842.png" title=" she navigates to admin resources management" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="1d694529134a729a47a994be7686d205123563d65ccb91ca517d96052dca9842.png" title=" And she navigates to admin resources management" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="3d690d81cdcb6baed6a8941a075e5c8679789da9b6f12177f8cdc710e22bdb17.png" title=" When she registers a digital resource to update later" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="3d690d81cdcb6baed6a8941a075e5c8679789da9b6f12177f8cdc710e22bdb17.png" title=" she creates a digital resource" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="3d690d81cdcb6baed6a8941a075e5c8679789da9b6f12177f8cdc710e22bdb17.png" title=" she opens the create resource form" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="3d690d81cdcb6baed6a8941a075e5c8679789da9b6f12177f8cdc710e22bdb17.png" title=" she clicks on add resource button" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="3d690d81cdcb6baed6a8941a075e5c8679789da9b6f12177f8cdc710e22bdb17.png" title=" she opens the create resource form" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="3d690d81cdcb6baed6a8941a075e5c8679789da9b6f12177f8cdc710e22bdb17.png" title=" she fills the new resource form" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="3d690d81cdcb6baed6a8941a075e5c8679789da9b6f12177f8cdc710e22bdb17.png" title=" she clears field resource nombre field" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="5d5c86f0564bd34df0fb6c19e1442cdbc6d9a7660117de251dcf82c67a9afd6b.png" title=" she enters 'RecursoAuto67363' into resource nombre field" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="5d5c86f0564bd34df0fb6c19e1442cdbc6d9a7660117de251dcf82c67a9afd6b.png" title=" she clears field resource autor field" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="531a635e83a363dab447b92be01852378f48960053689bde6f0f2650be6aa300.png" title=" she enters 'Autor Automatizado' into resource autor field" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="531a635e83a363dab447b92be01852378f48960053689bde6f0f2650be6aa300.png" title=" she clears field resource descripcion field" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="1c67452ae1ac9e4ea9611933d8649e001c6901d91185f23a0c34d46923d464e4.png" title=" she enters 'Recurso de prueba creado por automatizaci&oacute;n E2E.' into resource descripcion field" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="2cc5937743ca53c4ee38e236c3e9d86122646400361d2b4ad121d10530902cbf.png" title=" she enters 'Espa&ntilde;ol' into resource idioma field" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="36e273f96b0be49f47d1405f3733f747f7750feac28941e281c7a6bda3630e54.png" title=" she uploads the sample PDF without opening the file dialog" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="36e273f96b0be49f47d1405f3733f747f7750feac28941e281c7a6bda3630e54.png" title=" she fills the new resource form" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="2b937504151d738b9d402859328523f066453a80a34f1c8f3cff7872374bd052.png" title=" she submits the create resource form" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="2b937504151d738b9d402859328523f066453a80a34f1c8f3cff7872374bd052.png" title=" she clicks on create resource submit button" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="67135ba191299538fe9b279dd8e36ffd91d93f5863e3a1d323da2e650ad89ec2.png" title=" she submits the create resource form" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="67135ba191299538fe9b279dd8e36ffd91d93f5863e3a1d323da2e650ad89ec2.png" title=" she creates a digital resource" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="67135ba191299538fe9b279dd8e36ffd91d93f5863e3a1d323da2e650ad89ec2.png" title=" When she registers a digital resource to update later" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="67135ba191299538fe9b279dd8e36ffd91d93f5863e3a1d323da2e650ad89ec2.png" title=" And she updates that digital resource name" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="67135ba191299538fe9b279dd8e36ffd91d93f5863e3a1d323da2e650ad89ec2.png" title=" she opens edit form for the resource" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="67135ba191299538fe9b279dd8e36ffd91d93f5863e3a1d323da2e650ad89ec2.png" title=" she searches for a resource by name" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="67135ba191299538fe9b279dd8e36ffd91d93f5863e3a1d323da2e650ad89ec2.png" title=" she clears field admin resources search field" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="1f0f6c9211337c202be2e6f2dd851ab41acd2e77ed2853997466e5da3385c558.png" title=" she enters 'RecursoAuto67363' into admin resources search field" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="1f0f6c9211337c202be2e6f2dd851ab41acd2e77ed2853997466e5da3385c558.png" title=" she searches for a resource by name" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="a90d09709a07bcba8b19033627c4543b105177e536daa3fe90711064ad785969.png" title=" she clicks on edit button for RecursoAuto67363" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="8e3c395e4d3bcbf6b39d90009d7acd4863dbbb4f68699ca6bd70d47dfad37dde.png" title=" she opens edit form for the resource" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="8e3c395e4d3bcbf6b39d90009d7acd4863dbbb4f68699ca6bd70d47dfad37dde.png" title=" she updates the resource name" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="8e3c395e4d3bcbf6b39d90009d7acd4863dbbb4f68699ca6bd70d47dfad37dde.png" title=" she clears field resource nombre field" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="42a58ac2d1e608d1d85300018fff4a8fdcf0c9b0e1af9a94542bc1686d2553c0.png" title=" she enters 'RecursoAuto67363Editado' into resource nombre field" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="e27096874ee9f335edc1898ee85ba89a0f6d538db58e65a3bac0f11071f1ee8e.png" title=" she clicks on update resource submit button" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="34e1e5b3e7d25406f446bf536ef28e0253095c2d7c95251d9c55221912833fdb.png" title=" she updates the resource name" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="34e1e5b3e7d25406f446bf536ef28e0253095c2d7c95251d9c55221912833fdb.png" title=" And she updates that digital resource name" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="34e1e5b3e7d25406f446bf536ef28e0253095c2d7c95251d9c55221912833fdb.png" title=" And she should see the updated resource in the admin table" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="34e1e5b3e7d25406f446bf536ef28e0253095c2d7c95251d9c55221912833fdb.png" title=" she searches for a resource by name" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="34e1e5b3e7d25406f446bf536ef28e0253095c2d7c95251d9c55221912833fdb.png" title=" she clears field admin resources search field" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="d9f284c5ec6d1c447df47a22ca5abc9d111b8204f77b5e185e1ba5185378b1e7.png" title=" she enters 'RecursoAuto67363Editado' into admin resources search field" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="d9f284c5ec6d1c447df47a22ca5abc9d111b8204f77b5e185e1ba5185378b1e7.png" title=" she searches for a resource by name" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="6aa7566f1afed2c23057469808f7bae4d320c09b5669c9ceb50ccc9ef2881767.png" title=" she should see visibility of resource table row for RecursoAuto67363Editado that is true" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="6aa7566f1afed2c23057469808f7bae4d320c09b5669c9ceb50ccc9ef2881767.png" title=" And she should see the updated resource in the admin table" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="e7341dcbf4c235a655c20e177e9c0c6eb141d375c0f41473c092a926c4e55553.png" title=" Given Ana opens the ReadNow login page" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="e7341dcbf4c235a655c20e177e9c0c6eb141d375c0f41473c092a926c4e55553.png" title=" Ana opens the ReadNow login page" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="e7341dcbf4c235a655c20e177e9c0c6eb141d375c0f41473c092a926c4e55553.png" title=" Ana opens the Login page (completed)" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="e7341dcbf4c235a655c20e177e9c0c6eb141d375c0f41473c092a926c4e55553.png" title=" When she logs in with admin credentials" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="e7341dcbf4c235a655c20e177e9c0c6eb141d375c0f41473c092a926c4e55553.png" title=" she logs in with email 'ortegaandresfelipe924@gmail.com'" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="e7341dcbf4c235a655c20e177e9c0c6eb141d375c0f41473c092a926c4e55553.png" title=" she enters 'ortegaandresfelipe924@gmail.com' into email field (completed)" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="e7341dcbf4c235a655c20e177e9c0c6eb141d375c0f41473c092a926c4e55553.png" title=" she enters 'Admin123!' into password field (completed)" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="e7341dcbf4c235a655c20e177e9c0c6eb141d375c0f41473c092a926c4e55553.png" title=" she clicks on login submit button (completed)" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="e7341dcbf4c235a655c20e177e9c0c6eb141d375c0f41473c092a926c4e55553.png" title=" And she navigates to admin resources management" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="e7341dcbf4c235a655c20e177e9c0c6eb141d375c0f41473c092a926c4e55553.png" title=" she navigates to admin resources management" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="e7341dcbf4c235a655c20e177e9c0c6eb141d375c0f41473c092a926c4e55553.png" title=" she clicks on admin manage resources link (completed)" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="e7341dcbf4c235a655c20e177e9c0c6eb141d375c0f41473c092a926c4e55553.png" title=" When she registers a digital resource to update later" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="e7341dcbf4c235a655c20e177e9c0c6eb141d375c0f41473c092a926c4e55553.png" title=" she creates a digital resource" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="e7341dcbf4c235a655c20e177e9c0c6eb141d375c0f41473c092a926c4e55553.png" title=" she opens the create resource form" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="e7341dcbf4c235a655c20e177e9c0c6eb141d375c0f41473c092a926c4e55553.png" title=" she clicks on add resource button (completed)" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="e7341dcbf4c235a655c20e177e9c0c6eb141d375c0f41473c092a926c4e55553.png" title=" she fills the new resource form" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="e7341dcbf4c235a655c20e177e9c0c6eb141d375c0f41473c092a926c4e55553.png" title=" she clears field resource nombre field (completed)" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="e7341dcbf4c235a655c20e177e9c0c6eb141d375c0f41473c092a926c4e55553.png" title=" she enters 'RecursoAuto67363' into resource nombre field (completed)" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="e7341dcbf4c235a655c20e177e9c0c6eb141d375c0f41473c092a926c4e55553.png" title=" she clears field resource autor field (completed)" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="e7341dcbf4c235a655c20e177e9c0c6eb141d375c0f41473c092a926c4e55553.png" title=" she enters 'Autor Automatizado' into resource autor field (completed)" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="e7341dcbf4c235a655c20e177e9c0c6eb141d375c0f41473c092a926c4e55553.png" title=" she clears field resource descripcion field (completed)" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="e7341dcbf4c235a655c20e177e9c0c6eb141d375c0f41473c092a926c4e55553.png" title=" she enters 'Recurso de prueba creado por automatizaci&oacute;n E2E.' into resource descripcion field (completed)" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="e7341dcbf4c235a655c20e177e9c0c6eb141d375c0f41473c092a926c4e55553.png" title=" she enters 'Espa&ntilde;ol' into resource idioma field (completed)" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="e7341dcbf4c235a655c20e177e9c0c6eb141d375c0f41473c092a926c4e55553.png" title=" she uploads the sample PDF without opening the file dialog (completed)" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="e7341dcbf4c235a655c20e177e9c0c6eb141d375c0f41473c092a926c4e55553.png" title=" she submits the create resource form" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="e7341dcbf4c235a655c20e177e9c0c6eb141d375c0f41473c092a926c4e55553.png" title=" she clicks on create resource submit button (completed)" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="e7341dcbf4c235a655c20e177e9c0c6eb141d375c0f41473c092a926c4e55553.png" title=" And she updates that digital resource name" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="e7341dcbf4c235a655c20e177e9c0c6eb141d375c0f41473c092a926c4e55553.png" title=" she opens edit form for the resource" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="e7341dcbf4c235a655c20e177e9c0c6eb141d375c0f41473c092a926c4e55553.png" title=" she searches for a resource by name" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="e7341dcbf4c235a655c20e177e9c0c6eb141d375c0f41473c092a926c4e55553.png" title=" she clears field admin resources search field (completed)" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="e7341dcbf4c235a655c20e177e9c0c6eb141d375c0f41473c092a926c4e55553.png" title=" she enters 'RecursoAuto67363' into admin resources search field (completed)" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="e7341dcbf4c235a655c20e177e9c0c6eb141d375c0f41473c092a926c4e55553.png" title=" she clicks on edit button for RecursoAuto67363 (completed)" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="e7341dcbf4c235a655c20e177e9c0c6eb141d375c0f41473c092a926c4e55553.png" title=" she updates the resource name" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="e7341dcbf4c235a655c20e177e9c0c6eb141d375c0f41473c092a926c4e55553.png" title=" she clears field resource nombre field (completed)" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="e7341dcbf4c235a655c20e177e9c0c6eb141d375c0f41473c092a926c4e55553.png" title=" she enters 'RecursoAuto67363Editado' into resource nombre field (completed)" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="e7341dcbf4c235a655c20e177e9c0c6eb141d375c0f41473c092a926c4e55553.png" title=" she clicks on update resource submit button (completed)" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="e7341dcbf4c235a655c20e177e9c0c6eb141d375c0f41473c092a926c4e55553.png" title=" And she should see the updated resource in the admin table" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="e7341dcbf4c235a655c20e177e9c0c6eb141d375c0f41473c092a926c4e55553.png" title=" she searches for a resource by name" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="e7341dcbf4c235a655c20e177e9c0c6eb141d375c0f41473c092a926c4e55553.png" title=" she clears field admin resources search field (completed)" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="e7341dcbf4c235a655c20e177e9c0c6eb141d375c0f41473c092a926c4e55553.png" title=" she enters 'RecursoAuto67363Editado' into admin resources search field (completed)" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="e7341dcbf4c235a655c20e177e9c0c6eb141d375c0f41473c092a926c4e55553.png" title=" she should see visibility of resource table row for RecursoAuto67363Editado that is true (completed): <span class='success-color'>SUCCESS</span>" width="0" />
+                </div>
+        </div>
+        <div class="swiper-button-prev"></div>
+        <div class="swiper-button-next"></div>
+        <div class="swiper-pagination"></div>
+    </div>
+</div>
+<div id="beforefooter"></div>
+<div id="bottomfooter">
+    <span class="version">Serenity BDD version 5.3.7</span>
+</div>
+</body>
+</html>
